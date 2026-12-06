@@ -1,0 +1,228 @@
+{
+  "reference_rows": 8532,
+  "cleaning": {
+    "raw_rows": 11280,
+    "value_missing": 1552,
+    "value_non_positive": 551,
+    "rows_with_positive_value": 9177,
+    "exact_duplicates_removed": 645,
+    "final_rows": 8532,
+    "buyers": 75
+  },
+  "benford_all": {
+    "Group": "All reference tenders",
+    "n": 8532,
+    "chi2 (1st digit, df=8)": 884.8368514358937,
+    "p (1st)": "<0.001",
+    "MAD (1st)": 0.025634842787670593,
+    "Verdict (1st)": "Does not conform",
+    "chi2 (1st-two, df=89)": 3101.4843883025287,
+    "p (1st-two)": "<0.001",
+    "MAD (1st-two)": 0.003733483794580813,
+    "Verdict (1st-two)": "Does not conform"
+  },
+  "clean_high_share_oof": 0.050750117205813405,
+  "batch_far_calibrated": {
+    "(a) Plain first-digit Benford": 0.09333333333333334,
+    "(b) Clustered multi-digit Benford": 0.10666666666666667,
+    "Row-level ML scores only": 0.02,
+    "(c) Full hybrid framework": 0.06
+  },
+  "batch_far_nominal_first_digit_p_lt_0.05": 1.0,
+  "batch_detection": [
+    {
+      "Injection": "inflate",
+      "Contaminated %": 5.0,
+      "(a) Plain first-digit Benford": 0.02,
+      "(b) Clustered multi-digit Benford": 0.06,
+      "Row-level ML scores only": 0.07,
+      "(c) Full hybrid framework": 0.08333333333333333,
+      "(a) nominal p<0.05": 1.0
+    },
+    {
+      "Injection": "inflate",
+      "Contaminated %": 10.0,
+      "(a) Plain first-digit Benford": 0.0033333333333333335,
+      "(b) Clustered multi-digit Benford": 0.043333333333333335,
+      "Row-level ML scores only": 0.15333333333333332,
+      "(c) Full hybrid framework": 0.056666666666666664,
+      "(a) nominal p<0.05": 1.0
+    },
+    {
+      "Injection": "inflate",
+      "Contaminated %": 20.0,
+      "(a) Plain first-digit Benford": 0.0,
+      "(b) Clustered multi-digit Benford": 0.006666666666666667,
+      "Row-level ML scores only": 0.3333333333333333,
+      "(c) Full hybrid framework": 0.02666666666666667,
+      "(a) nominal p<0.05": 1.0
+    },
+    {
+      "Injection": "round",
+      "Contaminated %": 5.0,
+      "(a) Plain first-digit Benford": 0.043333333333333335,
+      "(b) Clustered multi-digit Benford": 0.17666666666666667,
+      "Row-level ML scores only": 0.02,
+      "(c) Full hybrid framework": 0.13666666666666666,
+      "(a) nominal p<0.05": 1.0
+    },
+    {
+      "Injection": "round",
+      "Contaminated %": 10.0,
+      "(a) Plain first-digit Benford": 0.04,
+      "(b) Clustered multi-digit Benford": 0.41333333333333333,
+      "Row-level ML scores only": 0.07,
+      "(c) Full hybrid framework": 0.2633333333333333,
+      "(a) nominal p<0.05": 1.0
+    },
+    {
+      "Injection": "round",
+      "Contaminated %": 20.0,
+      "(a) Plain first-digit Benford": 0.01,
+      "(b) Clustered multi-digit Benford": 1.0,
+      "Row-level ML scores only": 0.06,
+      "(c) Full hybrid framework": 0.9733333333333334,
+      "(a) nominal p<0.05": 1.0
+    },
+    {
+      "Injection": "digits",
+      "Contaminated %": 5.0,
+      "(a) Plain first-digit Benford": 0.37333333333333335,
+      "(b) Clustered multi-digit Benford": 0.13333333333333333,
+      "Row-level ML scores only": 0.03333333333333333,
+      "(c) Full hybrid framework": 0.08,
+      "(a) nominal p<0.05": 1.0
+    },
+    {
+      "Injection": "digits",
+      "Contaminated %": 10.0,
+      "(a) Plain first-digit Benford": 0.86,
+      "(b) Clustered multi-digit Benford": 0.19,
+      "Row-level ML scores only": 0.043333333333333335,
+      "(c) Full hybrid framework": 0.15,
+      "(a) nominal p<0.05": 1.0
+    },
+    {
+      "Injection": "digits",
+      "Contaminated %": 20.0,
+      "(a) Plain first-digit Benford": 1.0,
+      "(b) Clustered multi-digit Benford": 0.59,
+      "Row-level ML scores only": 0.06666666666666667,
+      "(c) Full hybrid framework": 0.43666666666666665,
+      "(a) nominal p<0.05": 1.0
+    }
+  ],
+  "tender_level": [
+    {
+      "Injection": "inflate",
+      "Score": "Hybrid risk score",
+      "AUROC": 0.6834305322847343,
+      "Recall at 5% false-alarm": 0.09669479606188466,
+      "n manipulated": 8532
+    },
+    {
+      "Injection": "inflate",
+      "Score": "Isolation Forest only",
+      "AUROC": 0.596946097579417,
+      "Recall at 5% false-alarm": 0.06000937646507267,
+      "n manipulated": 8532
+    },
+    {
+      "Injection": "inflate",
+      "Score": "Autoencoder only",
+      "AUROC": 0.6980511126694593,
+      "Recall at 5% false-alarm": 0.11615096108766995,
+      "n manipulated": 8532
+    },
+    {
+      "Injection": "inflate",
+      "Score": "HDBSCAN outlier only",
+      "AUROC": 0.6265098078681861,
+      "Recall at 5% false-alarm": 0.15178152836380684,
+      "n manipulated": 8532
+    },
+    {
+      "Injection": "inflate",
+      "Score": "Share landing in High band",
+      "AUROC": NaN,
+      "Recall at 5% false-alarm": 0.09892170651664323,
+      "n manipulated": 8532
+    },
+    {
+      "Injection": "round",
+      "Score": "Hybrid risk score",
+      "AUROC": 0.6702802371345179,
+      "Recall at 5% false-alarm": 0.05424288617886179,
+      "n manipulated": 7872
+    },
+    {
+      "Injection": "round",
+      "Score": "Isolation Forest only",
+      "AUROC": 0.7605975450742113,
+      "Recall at 5% false-alarm": 0.056148373983739834,
+      "n manipulated": 7872
+    },
+    {
+      "Injection": "round",
+      "Score": "Autoencoder only",
+      "AUROC": 0.5983194484942388,
+      "Recall at 5% false-alarm": 0.04992378048780488,
+      "n manipulated": 7872
+    },
+    {
+      "Injection": "round",
+      "Score": "HDBSCAN outlier only",
+      "AUROC": 0.4695147485768546,
+      "Recall at 5% false-alarm": 0.04852642276422764,
+      "n manipulated": 7872
+    },
+    {
+      "Injection": "round",
+      "Score": "Share landing in High band",
+      "AUROC": NaN,
+      "Recall at 5% false-alarm": 0.05500508130081301,
+      "n manipulated": 7872
+    },
+    {
+      "Injection": "digits",
+      "Score": "Hybrid risk score",
+      "AUROC": 0.5994811197534601,
+      "Recall at 5% false-alarm": 0.06938584153774027,
+      "n manipulated": 8532
+    },
+    {
+      "Injection": "digits",
+      "Score": "Isolation Forest only",
+      "AUROC": 0.5700930808127764,
+      "Recall at 5% false-alarm": 0.061415846225972806,
+      "n manipulated": 8532
+    },
+    {
+      "Injection": "digits",
+      "Score": "Autoencoder only",
+      "AUROC": 0.6189891564566281,
+      "Recall at 5% false-alarm": 0.14791373652133147,
+      "n manipulated": 8532
+    },
+    {
+      "Injection": "digits",
+      "Score": "HDBSCAN outlier only",
+      "AUROC": 0.5122961770024281,
+      "Recall at 5% false-alarm": 0.1019690576652602,
+      "n manipulated": 8532
+    },
+    {
+      "Injection": "digits",
+      "Score": "Share landing in High band",
+      "AUROC": NaN,
+      "Recall at 5% false-alarm": 0.06985466479137366,
+      "n manipulated": 8532
+    }
+  ],
+  "band_counts": {
+    "Low": 6823,
+    "Medium": 1283,
+    "High": 426
+  },
+  "n_high_in_dense_band": 112
+}

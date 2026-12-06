@@ -1,0 +1,72 @@
+{
+  "n_reference": 8532,
+  "n_clusters": 2,
+  "n_noise": 1053,
+  "hdbscan_min_cluster_size": 426,
+  "hdbscan_min_samples": 127,
+  "weights": {
+    "iforest": 0.4,
+    "autoencoder": 0.4,
+    "cluster": 0.2
+  },
+  "band_cuts": {
+    "Medium": 80.0,
+    "High": 95.0
+  },
+  "features": [
+    "log_value",
+    "cluster_pct",
+    "buyer_z",
+    "buyer_median_log",
+    "benford_d1_rarity",
+    "benford_d12_rarity",
+    "trailing_zeros",
+    "round_frac",
+    "log_tenderers",
+    "cat_Works",
+    "cat_Goods",
+    "cat_Services",
+    "m_Open Tender",
+    "m_Limited",
+    "m_Single",
+    "m_Global",
+    "ct_Item Rate",
+    "ct_Works",
+    "ct_Supply",
+    "ct_Lump-sum",
+    "ct_Turn-key",
+    "ct_Other"
+  ],
+  "ae_iterations": 2726,
+  "ae_final_loss": 0.013103535945084656,
+  "ae_converged": true,
+  "cleaning": {
+    "raw_rows": 11280,
+    "value_missing": 1552,
+    "value_non_positive": 551,
+    "rows_with_positive_value": 9177,
+    "exact_duplicates_removed": 645,
+    "final_rows": 8532,
+    "buyers": 75
+  },
+  "seed": 42,
+  "fitted_utc": "2026-09-30 15:03",
+  "versions": {
+    "python": "3.12.3",
+    "scikit-learn": "1.8.0",
+    "numpy": "2.4.4",
+    "pandas": "3.0.2"
+  },
+  "clusters": {
+    "0": {
+      "n": 6851,
+      "lo": 2627139.0000000014,
+      "hi": 64831999.999999985
+    },
+    "1": {
+      "n": 628,
+      "lo": 71991359.99999993,
+      "hi": 136650351.99999982
+    }
+  }
+}
